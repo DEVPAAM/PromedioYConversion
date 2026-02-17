@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Promedio</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<h2>Promedio de 3 Unidades</h2>
+
+<form method="POST" action="/promedio">
+    Nombre:
+    <input type="text" name="nombre" required>
+    <br><br>
+
+    Unidad 1:
+    <input type="number" step="any" min="1" max="10" name="u1" required>
+    <br><br>
+
+    Unidad 2:
+    <input type="number" step="any" min="1" max="10" name="u2" required>
+    <br><br>
+
+    Unidad 3:
+    <input type="number" step="any" min="1" max="10" name="u3" required>
+    <br><br>
+
+    <button type="submit">Calcular</button>
+</form>
+
+<br>
+<a href="/">Volver al menu</a>
+
+</body>
+</html>

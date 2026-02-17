@@ -1,0 +1,381 @@
+/* Importar Google Fonts - DM Sans e e e eee ee XD*/
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --verde-principal: #2d7a4f;
+    --verde-claro: #52b788;
+    --verde-oscuro: #1b4332;
+    --verde-menta: #95d5b2;
+    --verde-neon: #40916c;
+    --beige: #f4f1ea;
+    --gris-texto: #2d3436;
+    --blanco: #ffffff;
+    --sombra: rgba(29, 67, 50, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #f4f1ea 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efecto de círculos decorativos en el fondo */
+body::before {
+    content: '';
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(82, 183, 136, 0.1) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(45, 122, 79, 0.08) 0%, transparent 70%);
+    bottom: -150px;
+    left: -150px;
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 6s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, 20px) scale(1.05); }
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    width: 100%;
+    background: var(--blanco);
+    padding: 50px 40px;
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 60px var(--sombra),
+        0 0 0 1px rgba(45, 122, 79, 0.05);
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Encabezados */
+h2 {
+    color: var(--verde-oscuro);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--verde-claro), var(--verde-neon));
+    border-radius: 2px;
+}
+
+/* Iconos decorativos para los títulos */
+h2::before {
+    content: '🌿';
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label, form > text {
+    color: var(--gris-texto);
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+/* Inputs mejorados */
+input[type="number"],
+input[type="text"] {
+    padding: 14px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    color: var(--gris-texto);
+    width: 100%;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--verde-claro);
+    background: var(--blanco);
+    box-shadow: 0 0 0 4px rgba(82, 183, 136, 0.1);
+    transform: translateY(-2px);
+}
+
+input[type="number"]:hover,
+input[type="text"]:hover {
+    border-color: var(--verde-menta);
+}
+
+/* Botones principales */
+button {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-neon) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 12px rgba(45, 122, 79, 0.3),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 8px 20px rgba(45, 122, 79, 0.4),
+        0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+    transform: translateY(-1px);
+    box-shadow: 
+        0 4px 12px rgba(45, 122, 79, 0.3);
+}
+
+/* Botones del menú principal */
+.menu-button {
+    width: 100%;
+    margin: 12px 0;
+    padding: 20px;
+    background: white;
+    color: var(--verde-principal);
+    border: 3px solid var(--verde-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    position: relative;
+}
+
+.menu-button::after {
+    content: '→';
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.menu-button:hover {
+    background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-neon) 100%);
+    color: white;
+    border-color: var(--verde-principal);
+}
+
+.menu-button:hover::after {
+    transform: translateX(5px);
+}
+
+/* Enlaces de volver */
+a {
+    text-decoration: none;
+    color: var(--verde-principal);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+a::before {
+    content: '←';
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+a:hover {
+    background: rgba(82, 183, 136, 0.1);
+    transform: translateX(-3px);
+}
+
+a:hover::before {
+    transform: translateX(-3px);
+}
+
+/* Resultados */
+.resultado {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    padding: 25px;
+    border-radius: 16px;
+    margin: 20px 0;
+    border-left: 5px solid var(--verde-principal);
+    box-shadow: 0 4px 12px rgba(45, 122, 79, 0.1);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.resultado strong {
+    color: var(--verde-oscuro);
+    font-size: 1.1rem;
+}
+
+/* Espaciado */
+br {
+    display: block;
+    content: "";
+    margin: 8px 0;
+}
+
+/* Agregar iconos a los inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 25px;
+    }
+    
+    h2 {
+        font-size: 1.8rem;
+    }
+    
+    button {
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+}
+
+/* Badges decorativos */
+.badge-verde {
+    background: var(--verde-claro);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Footer decorativo */
+.footer-note {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Footer de derechos fijo abajo */
+.footer-derechos {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-principal));
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    z-index: 100;
+}
